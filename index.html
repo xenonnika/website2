@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStyle Shop - Premium Electronics</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --accent-primary: #0ea5e9;
+            --accent-secondary: #8b5cf6;
+            --accent-tertiary: #ec4899;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+            filter: blur(80px);
+            animation: gradient-shift 20s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-badge {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-tertiary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.8rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            animation: fadeInUp 0.6s ease backwards;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(139, 92, 246, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-tertiary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .product-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-add-cart {
+            padding: 0.6rem 1.2rem;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(248, 250, 252, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-switch {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+        }
+
+        /* Cart */
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .cart-item-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+
+        .quantity-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cart-total {
+            border-top: 2px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .cart-total-row.grand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-top: 1rem;
+        }
+
+        /* Admin Panel */
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .admin-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .admin-products {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .admin-products h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .product-list-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex: 1;
+        }
+
+        .product-list-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: scale(1.1);
+            color: white;
+        }
+
+        .btn-icon.delete:hover {
+            background: var(--error);
+            border-color: var(--error);
+        }
+
+        /* User Profile */
+        .profile-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-email {
+            color: var(--text-secondary);
+        }
+
+        .order-history {
+            margin-top: 2rem;
+        }
+
+        .order-history h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-id {
+            font-weight: 600;
+        }
+
+        .order-status {
+            padding: 0.25rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .categories {
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+
+            #profileSettingsForm > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Legal Pages */
+        .legal-section {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .legal-section.active {
+            display: block;
+        }
+
+        .legal-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .legal-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .legal-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .legal-content {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            line-height: 1.8;
+        }
+
+        .legal-content h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .legal-content h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0 0.8rem 0;
+            color: var(--text-primary);
+        }
+
+        .legal-content p {
+            margin-bottom: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .legal-content ul,
+        .legal-content ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .legal-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .legal-content a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .legal-content a:hover {
+            color: var(--accent-secondary);
+            text-decoration: underline;
+        }
+
+        .legal-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* FAQ Specific Styles */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Amount Selection Buttons */
+        .amount-btn {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .amount-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(14, 165, 233, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .amount-btn.selected {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Crypto Address Display */
+        .crypto-address-container {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .crypto-address {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            word-break: break-all;
+            font-size: 0.85rem;
+            margin: 0.8rem 0;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .copy-btn {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        /* Success Messages */
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-top: 3px solid var(--accent-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo" onclick="showSection('shop')">TechStyle</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('shop')">Shop</a></li>
+                <li><a href="#" onclick="showSection('profile')" id="profileLink" style="display:none;">Profil</a></li>
+                <li><a href="#" onclick="showSection('admin')" id="adminLink" style="display:none;">Admin</a></li>
+                <li><a href="#" onclick="showSection('faq')">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="balance-display" id="balanceDisplay" style="display:none;">
+                    <div style="background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); padding: 0.7rem 1.2rem; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; margin-right: 0.5rem;">
+                        <span style="font-size: 1.2rem;">💰</span>
+                        <span style="font-weight: 700; color: var(--accent-primary);" id="userBalance">€0.00</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="topUpBtn" onclick="openTopUp()" style="display:none; margin-right: 0.5rem;">
+                    ₿ Einzahlung
+                </button>
+                <div class="cart-badge">
+                    <button class="btn btn-secondary" onclick="openCart()">
+                        🛒 Warenkorb
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+                <button class="btn btn-primary" id="authBtn" onclick="openAuth()">Anmelden</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Shop Section -->
+        <section id="shopSection" class="shop-section">
+            <div class="hero">
+                <h1>Premium Tech & Gadgets</h1>
+                <p>Entdecken Sie die neuesten Technologien - Bezahlen Sie sicher und anonym mit Kryptowährungen</p>
+            </div>
+
+            <!-- 4 Steps Process -->
+            <div style="max-width: 1000px; margin: 0 auto 3rem; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border-radius: 20px; padding: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);">
+                <h2 style="text-align: center; font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 2rem; color: var(--text-primary);">
+                    🚀 So einfach geht's - In 4 Schritten
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white; font-weight: 800; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);">1</div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary);">👤 Anmeldung</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Kostenloses Konto in 30 Sekunden erstellen</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white; font-weight: 800; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);">2</div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary);">💰 Einzahlung</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Guthaben per Krypto aufladen (ab €100)</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white; font-weight: 800; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);">3</div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary);">📦 Produktauswahl</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Wählen Sie aus unserem Premium-Sortiment</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white; font-weight: 800; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);">4</div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary);">🛍️ Shoppen</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Sofortige Bestellung mit Ihrem Guthaben</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profileSection" class="profile-section" style="display:none;">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <div class="profile-name" id="profileName">Benutzername</div>
+                <div class="profile-email" id="profileEmail">email@example.com</div>
+            </div>
+
+            <!-- Account Settings -->
+            <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px); border-radius: 15px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 2rem;">
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    ⚙️ Account Einstellungen
+                </h3>
+
+                <form id="profileSettingsForm" onsubmit="return false;">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group">
+                            <label>Vorname</label>
+                            <input type="text" id="profileFirstName" placeholder="Max">
+                        </div>
+                        <div class="form-group">
+                            <label>Nachname</label>
+                            <input type="text" id="profileLastName" placeholder="Mustermann">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group">
+                            <label>Straße</label>
+                            <input type="text" id="profileStreet" placeholder="Musterstraße">
+                        </div>
+                        <div class="form-group">
+                            <label>Hausnr.</label>
+                            <input type="text" id="profileHouseNumber" placeholder="123">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group">
+                            <label>PLZ</label>
+                            <input type="text" id="profileZipCode" placeholder="10115">
+                        </div>
+                        <div class="form-group">
+                            <label>Stadt</label>
+                            <input type="text" id="profileCity" placeholder="Berlin">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Land</label>
+                        <select id="profileCountry">
+                            <option value="DE">Deutschland</option>
+                            <option value="AT">Österreich</option>
+                            <option value="CH">Schweiz</option>
+                            <option value="NL">Niederlande</option>
+                            <option value="BE">Belgien</option>
+                            <option value="LU">Luxemburg</option>
+                            <option value="FR">Frankreich</option>
+                            <option value="IT">Italien</option>
+                            <option value="ES">Spanien</option>
+                            <option value="PL">Polen</option>
+                            <option value="CZ">Tschechien</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>E-Mail</label>
+                        <input type="email" id="profileEmailInput" placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Telefonnummer</label>
+                        <input type="tel" id="profilePhone" placeholder="+49 30 1234567">
+                    </div>
+
+                    <button class="btn btn-primary" type="button" onclick="saveProfileSettings()" style="width: 100%;">
+                        💾 Einstellungen speichern
+                    </button>
+                </form>
+            </div>
+
+            <!-- Password Change -->
+            <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px); border-radius: 15px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 2rem;">
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    🔒 Passwort ändern
+                </h3>
+
+                <form id="passwordChangeForm" onsubmit="return false;">
+                    <div class="form-group">
+                        <label>Aktuelles Passwort</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Neues Passwort</label>
+                        <input type="password" id="newPassword" required minlength="6">
+                        <small style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.3rem; display: block;">
+                            Mindestens 6 Zeichen
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Neues Passwort wiederholen</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+
+                    <button class="btn btn-primary" type="button" onclick="changePassword()" style="width: 100%;">
+                        🔑 Passwort ändern
+                    </button>
+                </form>
+            </div>
+
+            <!-- Balance Display -->
+            <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px); border-radius: 15px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 2rem;">
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    💰 Guthaben
+                </h3>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="text" id="profileBalanceInput" disabled style="flex: 1;">
+                    <button class="btn btn-primary" onclick="openTopUp()">Aufladen</button>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="logout()">Abmelden</button>
+            </div>
+
+            <div class="order-history">
+                <h3>Bestellhistorie</h3>
+                <div id="orderHistory"></div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="adminSection" class="admin-section">
+            <div class="admin-header">
+                <h2>Admin Dashboard</h2>
+                <p>Produktverwaltung und Statistiken</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalProducts">0</div>
+                    <div class="stat-label">Produkte</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">Benutzer</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="stat-label">Bestellungen</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRevenue">€0</div>
+                    <div class="stat-label">Umsatz</div>
+                </div>
+            </div>
+
+            <div class="admin-products">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Produktverwaltung</h3>
+                    <button class="btn btn-primary" onclick="openProductModal()">➕ Neues Produkt</button>
+                </div>
+                <div id="adminProductList"></div>
+            </div>
+
+            <div class="admin-products" style="margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Krypto-Zahlungsadressen</h3>
+                    <button class="btn btn-primary" onclick="openCryptoAddressModal()">➕ Adresse hinzufügen</button>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                    Verwalten Sie die Wallet-Adressen für Krypto-Zahlungen. Bei Bestellungen wird eine zufällige Adresse der gewählten Währung angezeigt.
+                </p>
+                <div id="adminCryptoList"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faqSection" class="legal-section">
+        <div class="legal-header">
+            <h1>Häufig gestellte Fragen</h1>
+            <p>Finden Sie Antworten auf die wichtigsten Fragen</p>
+        </div>
+
+        <div class="legal-content">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Wie kann ich eine Bestellung aufgeben?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Wählen Sie einfach die gewünschten Produkte aus und legen Sie diese in den Warenkorb. Klicken Sie dann auf "Zur Kasse", um den Bestellvorgang abzuschließen. Sie benötigen dafür ein Benutzerkonto.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Welche Zahlungsmethoden werden akzeptiert?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Wir akzeptieren ausschließlich Kryptowährungen: Bitcoin (BTC), Ethereum (ETH), Tether (USDT) und USD Coin (USDC). Dies ermöglicht uns maximale Sicherheit, Privatsphäre und blitzschnelle Transaktionen ohne Zwischenhändler oder versteckte Gebühren.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Warum nur Krypto-Zahlungen?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Krypto-Zahlungen bieten maximale Sicherheit und Privatsphäre. Es gibt keine Rückbuchungen, keine Gebühren von Drittanbietern und Ihre Zahlungsdaten bleiben vollständig geschützt. Außerdem ermöglichen uns Kryptowährungen weltweite Transaktionen ohne Wechselkursgebühren.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Wie lange dauert die Lieferung?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Standardlieferungen innerhalb Deutschlands dauern 2-3 Werktage. Express-Lieferungen sind innerhalb von 24 Stunden möglich. Internationale Lieferungen können 5-10 Werktage in Anspruch nehmen.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Was kostet der Versand?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Der Standardversand kostet €4.99. Ab einem Bestellwert von €100 ist der Versand innerhalb Deutschlands kostenlos. Express-Lieferungen kosten zusätzlich €9.99. Dank Krypto-Zahlungen fallen keine zusätzlichen Transaktionsgebühren an.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Kann ich meine Bestellung zurücksenden?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Ja, Sie haben ein 30-tägiges Rückgaberecht. Die Produkte müssen unbenutzt und in der Originalverpackung sein. Kontaktieren Sie unseren Kundenservice, um eine Rücksendung anzumelden.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Wie kann ich meine Bestellung verfolgen?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Nach dem Versand erhalten Sie eine E-Mail mit einer Tracking-Nummer. Sie können den Status Ihrer Bestellung auch in Ihrem Benutzerprofil unter "Bestellhistorie" einsehen.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Bieten Sie eine Garantie an?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Alle unsere Produkte kommen mit der gesetzlichen Gewährleistung von 24 Monaten. Zusätzlich bieten viele Hersteller erweiterte Garantien an. Details finden Sie in der jeweiligen Produktbeschreibung.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Wie kann ich den Kundenservice erreichen?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Sie erreichen unseren Kundenservice per E-Mail unter support@techstyle.de, telefonisch unter +49 (0) 30 1234567 oder über unser Kontaktformular. Unsere Servicezeiten sind Mo-Fr 9-18 Uhr und Sa 10-16 Uhr.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Wie erhalte ich Kryptowährung?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Sie können Kryptowährungen auf etablierten Börsen wie Coinbase, Binance, Kraken oder Bitstamp kaufen. Dort können Sie per Banküberweisung oder Kreditkarte Euro in Bitcoin, Ethereum oder andere Kryptowährungen tauschen. Die Einrichtung dauert meist nur wenige Minuten.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Wie lange dauert die Gutschrift meiner Einzahlung?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Nach dem Versenden Ihrer Krypto-Zahlung wird das Guthaben nach Bestätigung durch die Blockchain gutgeschrieben. Dies dauert in der Regel 10-60 Minuten, abhängig von der gewählten Kryptowährung und Netzwerkauslastung. Bitcoin: ~30-60 Min, Ethereum/USDT/USDC: ~10-20 Min.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impressum Section -->
+    <section id="impressumSection" class="legal-section">
+        <div class="legal-header">
+            <h1>Impressum</h1>
+            <p>Angaben gemäß § 5 TMG</p>
+        </div>
+
+        <div class="legal-content">
+            <h2>Anbieter</h2>
+            <p>
+                <strong>TechStyle GmbH</strong><br>
+                Musterstraße 123<br>
+                10115 Berlin<br>
+                Deutschland
+            </p>
+
+            <h2>Kontakt</h2>
+            <p>
+                <strong>Telefon:</strong> +49 (0) 30 1234567<br>
+                <strong>E-Mail:</strong> <a href="mailto:info@techstyle.de">info@techstyle.de</a><br>
+                <strong>Web:</strong> <a href="https://www.techstyle.de">www.techstyle.de</a>
+            </p>
+
+            <h2>Vertreten durch</h2>
+            <p>
+                Geschäftsführer: Max Mustermann
+            </p>
+
+            <h2>Registereintrag</h2>
+            <p>
+                <strong>Handelsregister:</strong> HRB 12345<br>
+                <strong>Registergericht:</strong> Amtsgericht Berlin<br>
+                <strong>Umsatzsteuer-ID:</strong> DE123456789
+            </p>
+
+            <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+            <p>
+                Max Mustermann<br>
+                Musterstraße 123<br>
+                10115 Berlin
+            </p>
+
+            <h2>EU-Streitschlichtung</h2>
+            <p>
+                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: 
+                <a href="https://ec.europa.eu/consumers/odr" target="_blank">https://ec.europa.eu/consumers/odr</a><br>
+                Unsere E-Mail-Adresse finden Sie oben im Impressum.
+            </p>
+
+            <h2>Verbraucherstreitbeilegung</h2>
+            <p>
+                Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+            </p>
+
+            <h2>Haftungsausschluss</h2>
+            
+            <h3>Haftung für Inhalte</h3>
+            <p>
+                Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+            </p>
+
+            <h3>Haftung für Links</h3>
+            <p>
+                Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+            </p>
+
+            <h3>Urheberrecht</h3>
+            <p>
+                Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+            </p>
+        </div>
+    </section>
+
+    <!-- AGB Section -->
+    <section id="agbSection" class="legal-section">
+        <div class="legal-header">
+            <h1>Allgemeine Geschäftsbedingungen</h1>
+            <p>Gültig ab 01.01.2025</p>
+        </div>
+
+        <div class="legal-content">
+            <h2>1. Geltungsbereich</h2>
+            <p>
+                Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Bestellungen über den Online-Shop von TechStyle GmbH. Mit der Bestellung erkennen Sie diese AGB an.
+            </p>
+
+            <h2>2. Vertragsschluss</h2>
+            <p>
+                Die Präsentation der Produkte im Online-Shop stellt kein rechtlich bindendes Angebot dar. Durch Anklicken des Buttons "Kaufen" geben Sie eine verbindliche Bestellung der im Warenkorb enthaltenen Waren ab. Der Vertrag kommt zustande, wenn wir Ihre Bestellung durch eine Auftragsbestätigung per E-Mail annehmen.
+            </p>
+
+            <h2>3. Preise und Versandkosten</h2>
+            <p>
+                Alle Preise verstehen sich inklusive der gesetzlichen Mehrwertsteuer. Hinzu kommen die Versandkosten in gesetzlicher Höhe. Die Versandkosten werden im Bestellprozess gesondert ausgewiesen.
+            </p>
+            <ul>
+                <li>Standardversand Deutschland: €4.99</li>
+                <li>Kostenloser Versand ab €50 Bestellwert</li>
+                <li>Express-Versand: €9.99</li>
+                <li>Internationale Lieferungen auf Anfrage</li>
+            </ul>
+
+            <h2>4. Zahlungsbedingungen</h2>
+            <p>
+                Die Zahlung erfolgt ausschließlich per Kryptowährung:
+            </p>
+            <ul>
+                <li>Bitcoin (BTC)</li>
+                <li>Ethereum (ETH)</li>
+                <li>Tether (USDT)</li>
+                <li>USD Coin (USDC)</li>
+            </ul>
+            <p>
+                Sie laden zunächst Guthaben auf Ihr Konto, indem Sie den gewünschten Betrag in einer der genannten Kryptowährungen an die bereitgestellte Wallet-Adresse senden. Nach Bestätigung der Transaktion durch die Blockchain (ca. 10-60 Minuten) wird Ihr Guthaben aktiviert und Sie können damit Bestellungen aufgeben.
+            </p>
+            <p>
+                <strong>Vorteile der Krypto-Zahlung:</strong> Maximale Sicherheit, vollständige Privatsphäre, keine Zwischenhändler, keine versteckten Gebühren, weltweite Transaktionen ohne Wechselkursgebühren.
+            </p>
+
+            <h2>5. Lieferung und Verfügbarkeit</h2>
+            <p>
+                Die Lieferung erfolgt innerhalb Deutschlands innerhalb von 2-3 Werktagen nach Bestelleingang und Guthabenabzug. Da wir ausschließlich Krypto-Zahlungen akzeptieren, entfällt die Wartezeit für Zahlungsbestätigungen - Ihre Bestellung wird sofort nach Guthabenabzug bearbeitet.
+            </p>
+
+            <h2>6. Widerrufsrecht</h2>
+            <p>
+                <strong>Widerrufsbelehrung:</strong> Sie haben das Recht, binnen dreißig Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt dreißig Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat.
+            </p>
+            <p>
+                Um Ihr Widerrufsrecht auszuüben, müssen Sie uns mittels einer eindeutigen Erklärung (z.B. per E-Mail an <a href="mailto:widerruf@techstyle.de">widerruf@techstyle.de</a>) über Ihren Entschluss informieren.
+            </p>
+
+            <h2>7. Gewährleistung</h2>
+            <p>
+                Es gilt die gesetzliche Gewährleistungspflicht von 24 Monaten ab Übergabe der Ware. Bei gebrauchten Waren kann die Gewährleistung auf 12 Monate verkürzt werden. Innerhalb der Gewährleistungsfrist auftretende Mängel werden nach unserer Wahl durch Nachbesserung oder Ersatzlieferung beseitigt.
+            </p>
+
+            <h2>8. Haftung</h2>
+            <p>
+                Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung wesentlicher Vertragspflichten (Kardinalpflichten). Die Haftung ist in diesem Fall auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Die Haftung für die Verletzung von Leben, Körper oder Gesundheit bleibt hiervon unberührt.
+            </p>
+
+            <h2>9. Datenschutz</h2>
+            <p>
+                Wir verarbeiten Ihre personenbezogenen Daten unter Beachtung der geltenden Datenschutzbestimmungen. Einzelheiten entnehmen Sie bitte unserer <a href="#" onclick="showSection('datenschutz')">Datenschutzerklärung</a>.
+            </p>
+
+            <h2>10. Besondere Bestimmungen für Kryptowährungs-Zahlungen</h2>
+            <p>
+                <strong>10.1 Unwiderruflichkeit:</strong> Kryptowährungs-Transaktionen sind unwiderruflich. Sobald Sie eine Zahlung an unsere Wallet-Adresse gesendet haben, kann diese nicht rückgängig gemacht werden. Stellen Sie daher sicher, dass Sie die richtige Adresse und den korrekten Betrag verwenden.
+            </p>
+            <p>
+                <strong>10.2 Falsche Zahlungen:</strong> Wir übernehmen keine Haftung für Kryptowährungen, die an falsche Adressen gesendet werden oder in falscher Währung eingehen. Bitte prüfen Sie alle Transaktionsdetails sorgfältig.
+            </p>
+            <p>
+                <strong>10.3 Wechselkurse:</strong> Der Wert Ihres Guthabens in Euro ist fixiert. Schwankungen der Kryptowährungskurse nach Ihrer Einzahlung haben keinen Einfluss auf Ihr Guthaben.
+            </p>
+            <p>
+                <strong>10.4 Blockchain-Bestätigungen:</strong> Gutschriften erfolgen nach ausreichender Bestätigung durch die jeweilige Blockchain (BTC: 3 Bestätigungen, ETH/USDT/USDC: 12 Bestätigungen).
+            </p>
+
+            <h2>11. Streitbeilegung</h2>
+            <p>
+                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit, die Sie unter <a href="https://ec.europa.eu/consumers/odr" target="_blank">https://ec.europa.eu/consumers/odr</a> finden. Wir sind nicht bereit und nicht verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+            </p>
+
+            <h2>11. Schlussbestimmungen</h2>
+            <p>
+                Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Bei Verbrauchern gilt diese Rechtswahl nur insoweit, als nicht der gewährte Schutz durch zwingende Bestimmungen des Rechts des Staates, in dem der Verbraucher seinen gewöhnlichen Aufenthalt hat, entzogen wird.
+            </p>
+        </div>
+    </section>
+
+    <!-- Datenschutz Section -->
+    <section id="datenschutzSection" class="legal-section">
+        <div class="legal-header">
+            <h1>Datenschutzerklärung</h1>
+            <p>Informationen zur Verarbeitung Ihrer Daten gemäß DSGVO</p>
+        </div>
+
+        <div class="legal-content">
+            <h2>1. Verantwortlicher</h2>
+            <p>
+                Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br><br>
+                <strong>TechStyle GmbH</strong><br>
+                Musterstraße 123<br>
+                10115 Berlin<br>
+                Deutschland<br><br>
+                <strong>E-Mail:</strong> <a href="mailto:datenschutz@techstyle.de">datenschutz@techstyle.de</a><br>
+                <strong>Telefon:</strong> +49 (0) 30 1234567
+            </p>
+
+            <h2>2. Allgemeines zur Datenverarbeitung</h2>
+            
+            <h3>2.1 Umfang der Verarbeitung personenbezogener Daten</h3>
+            <p>
+                Wir verarbeiten personenbezogene Daten unserer Nutzer grundsätzlich nur, soweit dies zur Bereitstellung einer funktionsfähigen Website sowie unserer Inhalte und Leistungen erforderlich ist. Die Verarbeitung erfolgt regelmäßig nur nach Einwilligung des Nutzers oder auf einer gesetzlichen Grundlage.
+            </p>
+
+            <h3>2.2 Rechtsgrundlage für die Verarbeitung</h3>
+            <p>
+                Soweit wir für Verarbeitungsvorgänge eine Einwilligung einholen, dient Art. 6 Abs. 1 lit. a DSGVO als Rechtsgrundlage. Bei der Verarbeitung zur Erfüllung eines Vertrages dient Art. 6 Abs. 1 lit. b DSGVO als Rechtsgrundlage. Für Verarbeitungsvorgänge zur Erfüllung rechtlicher Verpflichtungen dient Art. 6 Abs. 1 lit. c DSGVO als Rechtsgrundlage.
+            </p>
+
+            <h2>3. Bereitstellung der Website und Erstellung von Logfiles</h2>
+            <p>
+                Bei jedem Aufruf unserer Website erfasst unser System automatisiert Daten und Informationen vom Computersystem des aufrufenden Rechners. Folgende Daten werden dabei erhoben:
+            </p>
+            <ul>
+                <li>IP-Adresse des Nutzers</li>
+                <li>Datum und Uhrzeit des Zugriffs</li>
+                <li>Websites, von denen das System des Nutzers auf unsere Website gelangt</li>
+                <li>Browsertyp und -version</li>
+                <li>Verwendetes Betriebssystem</li>
+            </ul>
+            <p>
+                Die Daten werden ebenfalls in den Logfiles unseres Systems gespeichert. Eine Speicherung dieser Daten zusammen mit anderen personenbezogenen Daten des Nutzers findet nicht statt.
+            </p>
+
+            <h2>4. Registrierung und Benutzerkonto</h2>
+            <p>
+                Bei der Registrierung für ein Benutzerkonto werden folgende Daten erhoben:
+            </p>
+            <ul>
+                <li>E-Mail-Adresse</li>
+                <li>Name (optional)</li>
+                <li>Passwort (verschlüsselt gespeichert)</li>
+            </ul>
+            <p>
+                Diese Daten sind erforderlich, um Ihnen ein Benutzerkonto zur Verfügung zu stellen und Bestellungen durchführen zu können. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+            </p>
+
+            <h2>5. Verwendung von Cookies</h2>
+            <p>
+                Unsere Website verwendet nur technisch notwendige Cookies, um die Funktionalität der Website zu gewährleisten. Diese Cookies werden im Browser-Storage (localStorage) gespeichert und enthalten:
+            </p>
+            <ul>
+                <li>Warenkorb-Informationen</li>
+                <li>Benutzer-Session-Daten</li>
+            </ul>
+            <p>
+                Diese Cookies sind für den Betrieb der Website zwingend erforderlich. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+
+            <h2>6. Datenverarbeitung bei Bestellungen</h2>
+            <p>
+                Zur Abwicklung Ihrer Bestellung verarbeiten wir folgende Daten:
+            </p>
+            <ul>
+                <li>Name und Anschrift</li>
+                <li>E-Mail-Adresse</li>
+                <li>Kryptowährungs-Wallet-Adressen (nur Empfangsadressen, keine private Keys)</li>
+                <li>Bestelldaten (Produkte, Mengen, Preise)</li>
+                <li>Transaktions-IDs der Blockchain (zur Zahlungsverifikation)</li>
+            </ul>
+            <p>
+                Diese Daten sind zur Vertragserfüllung erforderlich. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Wir speichern diese Daten bis zum Ablauf der steuerrechtlichen Aufbewahrungspflichten.
+            </p>
+            <p>
+                <strong>Hinweis zur Blockchain-Transparenz:</strong> Kryptowährungs-Transaktionen sind auf der jeweiligen Blockchain öffentlich einsehbar. Wir können jedoch keine Verbindung zwischen Blockchain-Adressen und Ihren persönlichen Daten herstellen, ohne dass Sie uns diese Information bereitstellen.
+            </p>
+
+            <h2>7. Ihre Rechte als betroffene Person</h2>
+            <p>
+                Sie haben folgende Rechte:
+            </p>
+            <ul>
+                <li><strong>Auskunftsrecht (Art. 15 DSGVO):</strong> Sie haben das Recht auf Auskunft über Ihre gespeicherten Daten</li>
+                <li><strong>Recht auf Berichtigung (Art. 16 DSGVO):</strong> Sie haben das Recht auf Berichtigung unrichtiger Daten</li>
+                <li><strong>Recht auf Löschung (Art. 17 DSGVO):</strong> Sie haben das Recht auf Löschung Ihrer Daten</li>
+                <li><strong>Recht auf Einschränkung (Art. 18 DSGVO):</strong> Sie haben das Recht auf Einschränkung der Verarbeitung</li>
+                <li><strong>Recht auf Datenübertragbarkeit (Art. 20 DSGVO):</strong> Sie haben das Recht auf Übertragung Ihrer Daten</li>
+                <li><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Sie haben das Recht, der Verarbeitung zu widersprechen</li>
+                <li><strong>Beschwerderecht:</strong> Sie haben das Recht auf Beschwerde bei einer Aufsichtsbehörde</li>
+            </ul>
+
+            <h2>8. Widerruf der Einwilligung</h2>
+            <p>
+                Sofern die Verarbeitung auf einer Einwilligung beruht, haben Sie das Recht, diese jederzeit zu widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt.
+            </p>
+
+            <h2>9. Datensicherheit</h2>
+            <p>
+                Wir verwenden geeignete technische und organisatorische Sicherheitsmaßnahmen, um Ihre Daten gegen zufällige oder vorsätzliche Manipulationen, Verlust, Zerstörung oder gegen den Zugriff unberechtigter Personen zu schützen.
+            </p>
+
+            <h2>10. Aktualität der Datenschutzerklärung</h2>
+            <p>
+                Diese Datenschutzerklärung ist aktuell gültig und hat den Stand: Januar 2025. Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu ändern.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">TechStyle</div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Ihr Premium-Shop für Technologie und Lifestyle-Produkte. Qualität trifft Innovation.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📸</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">📺</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showSection('shop')">Alle Produkte</a></li>
+                    <li><a href="#" onclick="showSection('profile')">Mein Profil</a></li>
+                    <li><a href="#" onclick="openTopUp()">💰 Guthaben einzahlen</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Kundenservice</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showSection('faq')">FAQ</a></li>
+                    <li><a href="#">📧 Kontakt</a></li>
+                    <li><a href="#">📦 Versand & Lieferung</a></li>
+                    <li><a href="#">↩️ Rückgabe & Widerruf</a></li>
+                    <li><a href="#">💳 Zahlungsmethoden</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Rechtliches</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showSection('impressum')">Impressum</a></li>
+                    <li><a href="#" onclick="showSection('agb')">AGB</a></li>
+                    <li><a href="#" onclick="showSection('datenschutz')">Datenschutz</a></li>
+                    <li><a href="#">🍪 Cookie-Einstellungen</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechStyle GmbH. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authTitle">Anmelden</h2>
+                <button class="close-modal" onclick="closeModal('authModal')">✕</button>
+            </div>
+
+            <div id="authMessage"></div>
+
+            <form id="authForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>E-Mail</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Passwort</label>
+                    <input type="password" id="authPassword" required>
+                </div>
+
+                <div class="form-group" id="nameGroup" style="display:none;">
+                    <label>Name</label>
+                    <input type="text" id="authName">
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="button" id="authSubmitBtn" onclick="handleAuth()">Anmelden</button>
+                </div>
+
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--accent-primary); text-decoration: none;" onclick="toggleAuthMode()">
+                        <span id="authToggleText">Noch kein Konto? Registrieren</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Warenkorb</h2>
+                <button class="close-modal" onclick="closeModal('cartModal')">✕</button>
+            </div>
+
+            <div class="cart-items" id="cartItems"></div>
+
+            <div class="cart-total">
+                <div class="cart-total-row">
+                    <span>Zwischensumme:</span>
+                    <span id="cartSubtotal">€0.00</span>
+                </div>
+                <div class="cart-total-row">
+                    <span>Versand:</span>
+                    <span id="cartShipping">€4.99</span>
+                </div>
+                <div class="cart-total-row grand">
+                    <span>Gesamt:</span>
+                    <span id="cartGrandTotal">€0.00</span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="closeModal('cartModal')">Weiter einkaufen</button>
+                <button class="btn btn-primary" onclick="checkout()">Zur Kasse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Neues Produkt</h2>
+                <button class="close-modal" onclick="closeModal('productModal')">✕</button>
+            </div>
+
+            <form id="productForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Produktname</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kategorie</label>
+                    <select id="productCategory" required>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Beschreibung</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Preis (€)</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                    <small style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.3rem; display: block;">
+                        Basis-Preis für "ab €X" Anzeige. Varianten: 100, 250, 500, 1000, 5000
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Emoji/Icon</label>
+                    <input type="text" id="productIcon" placeholder="📦" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Badge (optional)</label>
+                    <input type="text" id="productBadge" placeholder="NEU">
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="closeModal('productModal')">Abbrechen</button>
+                    <button class="btn btn-primary" type="button" onclick="saveProduct()">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top-Up Modal -->
+    <div class="modal" id="topUpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Guthaben einzahlen</h2>
+                <button class="close-modal" onclick="closeModal('topUpModal')">✕</button>
+            </div>
+
+            <div id="topUpMessage"></div>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">₿</div>
+                <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    Aktuelles Guthaben
+                </div>
+                <div style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-family: 'Outfit', sans-serif;" id="topUpCurrentBalance">
+                    €0.00
+                </div>
+            </div>
+
+            <form id="topUpForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Betrag auswählen (Mindestens €100)</label>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.8rem;">
+                        <button type="button" class="amount-btn" onclick="selectAmount(100)">€100</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(250)">€250</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(500)">€500</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(1000)">€1000</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(5000)">€5000</button>
+                    </div>
+                    <input type="hidden" id="selectedAmount" value="">
+                </div>
+
+                <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--accent-primary); color: var(--accent-primary); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    <strong>ℹ️ Hinweis:</strong> Die Zahlung erfolgt ausschließlich über Kryptowährung. Sie erhalten nach Auswahl eine Zahlungsadresse. Bitte senden Sie den exakten Betrag.
+                </div>
+
+                <div class="form-group">
+                    <label>Kryptowährung</label>
+                    <select id="cryptoCurrency">
+                        <option value="">Bitte wählen...</option>
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="ETH">Ethereum (ETH)</option>
+                        <option value="USDT">Tether (USDT)</option>
+                        <option value="USDC">USD Coin (USDC)</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="closeModal('topUpModal')">Abbrechen</button>
+                    <button class="btn btn-primary" type="button" onclick="processTopUp()">Fortfahren</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Crypto Address Modal -->
+    <div class="modal" id="cryptoAddressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="cryptoAddressModalTitle">Krypto-Adresse hinzufügen</h2>
+                <button class="close-modal" onclick="closeModal('cryptoAddressModal')">✕</button>
+            </div>
+
+            <form id="cryptoAddressForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Kryptowährung</label>
+                    <select id="cryptoAddressCurrency" required>
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="ETH">Ethereum (ETH)</option>
+                        <option value="USDT">Tether (USDT)</option>
+                        <option value="USDC">USD Coin (USDC)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Wallet-Adresse</label>
+                    <input type="text" id="cryptoAddressValue" placeholder="z.B. 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" required>
+                    <small style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem; display: block;">
+                        Bitte geben Sie eine gültige Wallet-Adresse ein
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Label (optional)</label>
+                    <input type="text" id="cryptoAddressLabel" placeholder="z.B. Haupt-Wallet, Wallet 1">
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="closeModal('cryptoAddressModal')">Abbrechen</button>
+                    <button class="btn btn-primary" type="button" onclick="saveCryptoAddress()">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Variant Modal -->
+    <div class="modal" id="productVariantModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="variantProductName">Produkt auswählen</h2>
+                <button class="close-modal" onclick="closeModal('productVariantModal')">✕</button>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div id="variantProductIcon" style="font-size: 4rem; margin-bottom: 1rem;">📦</div>
+                <p id="variantProductDescription" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="form-group">
+                <label>Wählen Sie einen Betrag</label>
+                <div id="variantButtons" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.8rem;">
+                </div>
+                <input type="hidden" id="selectedVariantProductId">
+                <input type="hidden" id="selectedVariantPrice">
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="closeModal('productVariantModal')">Abbrechen</button>
+                <button class="btn btn-primary" onclick="addVariantToCart()">In den Warenkorb</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Storage
+        const STORAGE_KEY = 'techstyle-shop';
+        let currentUser = null;
+        let cart = [];
+        let products = [];
+        let users = [];
+        let orders = [];
+        let cryptoAddresses = [];
+        let authMode = 'login';
+        let editingProductId = null;
+        let editingCryptoId = null;
+
+        // Admin account credentials
+        const ADMIN_CREDENTIALS = {
+            email: 'admin',
+            password: '3269'
+        };
+
+        // Default Products
+        const defaultProducts = [
+            {
+                id: 1,
+                name: 'Produkt 1',
+                category: 'Premium',
+                description: 'Hochwertiges Produkt mit erstklassigen Features und modernster Technologie',
+                basePrice: 100,
+                variants: [100, 250, 500, 1000, 5000],
+                icon: '📦',
+                badge: 'NEU'
+            },
+            {
+                id: 2,
+                name: 'Produkt 2',
+                category: 'Premium',
+                description: 'Exklusives Produkt für anspruchsvolle Kunden mit besonderen Anforderungen',
+                basePrice: 100,
+                variants: [100, 250, 500, 1000, 5000],
+                icon: '🎁',
+                badge: 'TOP'
+            },
+            {
+                id: 3,
+                name: 'Produkt 3',
+                category: 'Premium',
+                description: 'Premium-Produkt mit außergewöhnlicher Qualität und innovativem Design',
+                basePrice: 100,
+                variants: [100, 250, 500, 1000, 5000],
+                icon: '⭐',
+                badge: 'HOT'
+            }
+        ];
+
+        // Load Data
+        async function loadData() {
+            try {
+                const [productsData, usersData, ordersData, cryptoData] = await Promise.all([
+                    window.storage.get('products', true),
+                    window.storage.get('users', true),
+                    window.storage.get('orders', true),
+                    window.storage.get('cryptoAddresses', true)
+                ]);
+
+                products = productsData ? JSON.parse(productsData.value) : defaultProducts;
+                users = usersData ? JSON.parse(usersData.value) : [];
+                orders = ordersData ? JSON.parse(ordersData.value) : [];
+                cryptoAddresses = cryptoData ? JSON.parse(cryptoData.value) : [];
+
+                // Initialize admin account if not exists
+                if (!users.find(u => u.email === ADMIN_CREDENTIALS.email)) {
+                    const adminUser = {
+                        id: 1,
+                        email: ADMIN_CREDENTIALS.email,
+                        password: ADMIN_CREDENTIALS.password,
+                        name: 'Administrator',
+                        balance: 0,
+                        profile: {
+                            firstName: 'Admin',
+                            lastName: 'User',
+                            street: '',
+                            houseNumber: '',
+                            zipCode: '',
+                            city: '',
+                            country: 'DE',
+                            phone: ''
+                        },
+                        isAdmin: true
+                    };
+                    users.push(adminUser);
+                    await window.storage.set('users', JSON.stringify(users), true);
+                }
+
+                // Check for logged-in user
+                const currentUserData = await window.storage.get('currentUser');
+                if (currentUserData) {
+                    currentUser = JSON.parse(currentUserData.value);
+                    // Verify user still exists in shared storage
+                    const userExists = users.find(u => u.id === currentUser.id);
+                    if (userExists) {
+                        currentUser = userExists;
+                        updateAuthState();
+                    } else {
+                        currentUser = null;
+                        await window.storage.delete('currentUser');
+                    }
+                }
+
+                // Load cart
+                const cartData = await window.storage.get(`cart-${currentUser?.id || 'guest'}`);
+                cart = cartData ? JSON.parse(cartData.value) : [];
+
+                renderProducts();
+                updateCartUI();
+            } catch (error) {
+                console.log('First time setup, using default data');
+                products = defaultProducts;
+                
+                // Create admin user on first load
+                const adminUser = {
+                    id: 1,
+                    email: ADMIN_CREDENTIALS.email,
+                    password: ADMIN_CREDENTIALS.password,
+                    name: 'Administrator',
+                    balance: 0,
+                    profile: {
+                        firstName: 'Admin',
+                        lastName: 'User',
+                        street: '',
+                        houseNumber: '',
+                        zipCode: '',
+                        city: '',
+                        country: 'DE',
+                        phone: ''
+                    },
+                    isAdmin: true
+                };
+                users = [adminUser];
+                
+                await saveData();
+                renderProducts();
+            }
+        }
+
+        // Save Data
+        async function saveData() {
+            try {
+                await Promise.all([
+                    window.storage.set('products', JSON.stringify(products), true),
+                    window.storage.set('users', JSON.stringify(users), true),
+                    window.storage.set('orders', JSON.stringify(orders), true),
+                    window.storage.set('cryptoAddresses', JSON.stringify(cryptoAddresses), true)
+                ]);
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        }
+
+        async function saveCart() {
+            try {
+                await window.storage.set(`cart-${currentUser?.id || 'guest'}`, JSON.stringify(cart));
+            } catch (error) {
+                console.error('Error saving cart:', error);
+            }
+        }
+
+        async function saveCurrentUser() {
+            try {
+                if (currentUser) {
+                    await window.storage.set('currentUser', JSON.stringify(currentUser));
+                } else {
+                    await window.storage.delete('currentUser');
+                }
+            } catch (error) {
+                console.error('Error saving current user:', error);
+            }
+        }
+
+        // Render Products
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filteredProducts.map((product, index) => `
+                <div class="product-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="product-image">
+                        <span style="font-size: 5rem;">${product.icon}</span>
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-footer">
+                            <div class="product-price">ab €${product.basePrice}</div>
+                            <button class="btn-add-cart" onclick="openProductVariantModal(${product.id})">
+                                Auswählen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(category);
+        }
+
+        // Product Variant Selection
+        function openProductVariantModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('variantProductName').textContent = product.name;
+            document.getElementById('variantProductIcon').textContent = product.icon;
+            document.getElementById('variantProductDescription').textContent = product.description;
+            document.getElementById('selectedVariantProductId').value = productId;
+            document.getElementById('selectedVariantPrice').value = '';
+
+            // Render variant buttons
+            const variantButtons = document.getElementById('variantButtons');
+            variantButtons.innerHTML = product.variants.map(price => `
+                <button type="button" class="amount-btn" onclick="selectVariant(${price})">€${price}</button>
+            `).join('');
+
+            document.getElementById('productVariantModal').classList.add('active');
+        }
+
+        function selectVariant(price) {
+            // Remove selected class from all buttons
+            document.querySelectorAll('#variantButtons .amount-btn').forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            event.target.classList.add('selected');
+            
+            // Store selected price
+            document.getElementById('selectedVariantPrice').value = price;
+        }
+
+        function addVariantToCart() {
+            const productId = parseInt(document.getElementById('selectedVariantProductId').value);
+            const price = parseInt(document.getElementById('selectedVariantPrice').value);
+
+            if (!price) {
+                showMessage('Bitte wählen Sie einen Betrag aus', 'error');
+                return;
+            }
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Check if same product with same price exists in cart
+            const existingItem = cart.find(item => item.productId === productId && item.price === price);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    productId: productId,
+                    price: price,
+                    quantity: 1,
+                    product: product
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            closeModal('productVariantModal');
+            showMessage('Produkt zum Warenkorb hinzugefügt! 🛒', 'success');
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.productId === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    productId: productId,
+                    quantity: 1,
+                    product: product
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showMessage('Produkt zum Warenkorb hinzugefügt! 🛒', 'success');
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🛒</div>
+                        <p>Ihr Warenkorb ist leer</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-icon">${item.product.icon}</div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.product.name} - €${item.price}</div>
+                            <div class="cart-item-price">€${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">−</button>
+                            <span class="quantity-value">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateCartTotal();
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function updateQuantity(cartIndex, change) {
+            if (cartIndex < 0 || cartIndex >= cart.length) return;
+            
+            cart[cartIndex].quantity += change;
+
+            if (cart[cartIndex].quantity <= 0) {
+                cart.splice(cartIndex, 1);
+            }
+
+            saveCart();
+            updateCartUI();
+            openCart();
+        }
+
+        function updateCartTotal() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = cart.length > 0 ? 4.99 : 0;
+            const total = subtotal + shipping;
+
+            document.getElementById('cartSubtotal').textContent = `€${subtotal.toFixed(2)}`;
+            document.getElementById('cartShipping').textContent = `€${shipping.toFixed(2)}`;
+            document.getElementById('cartGrandTotal').textContent = `€${total.toFixed(2)}`;
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                closeModal('cartModal');
+                openAuth();
+                showMessage('Bitte melden Sie sich an, um fortzufahren', 'error');
+                return;
+            }
+
+            if (cart.length === 0) return;
+
+            const total = parseFloat(document.getElementById('cartGrandTotal').textContent.replace('€', ''));
+            
+            // Check if user has enough balance
+            if (currentUser.balance < total) {
+                closeModal('cartModal');
+                showMessage('Nicht genügend Guthaben. Bitte laden Sie Ihr Konto auf.', 'error');
+                setTimeout(() => openTopUp(), 1000);
+                return;
+            }
+
+            // Deduct from balance
+            currentUser.balance -= total;
+            
+            const order = {
+                id: Date.now(),
+                userId: currentUser.id,
+                items: [...cart],
+                total: total,
+                date: new Date().toISOString(),
+                status: 'Abgeschlossen'
+            };
+
+            orders.push(order);
+            
+            // Update users array
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].balance = currentUser.balance;
+            }
+            
+            saveData();
+            saveCurrentUser();
+            updateAuthState();
+
+            cart = [];
+            saveCart();
+            updateCartUI();
+            
+            closeModal('cartModal');
+            showMessage('Bestellung erfolgreich abgeschlossen! 🎉', 'success');
+        }
+
+        // Top-Up Functions
+        function openTopUp() {
+            if (!currentUser) {
+                openAuth();
+                return;
+            }
+            
+            document.getElementById('topUpCurrentBalance').textContent = `€${currentUser.balance.toFixed(2)}`;
+            document.getElementById('topUpForm').reset();
+            document.getElementById('topUpMessage').innerHTML = '';
+            document.getElementById('selectedAmount').value = '';
+            
+            // Reset amount buttons
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            
+            document.getElementById('topUpModal').classList.add('active');
+        }
+
+        function selectAmount(amount) {
+            // Remove selected class from all buttons
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            event.target.classList.add('selected');
+            
+            // Store selected amount
+            document.getElementById('selectedAmount').value = amount;
+        }
+
+        async function processTopUp() {
+            const amount = parseInt(document.getElementById('selectedAmount').value);
+            const currency = document.getElementById('cryptoCurrency').value;
+            
+            if (!amount) {
+                showMessage('Bitte wählen Sie einen Betrag aus', 'error', 'topUpMessage');
+                return;
+            }
+            
+            if (!currency) {
+                showMessage('Bitte wählen Sie eine Kryptowährung aus', 'error', 'topUpMessage');
+                return;
+            }
+
+            // Get addresses for selected currency
+            const availableAddresses = cryptoAddresses.filter(addr => addr.currency === currency);
+            
+            if (availableAddresses.length === 0) {
+                showMessage('Keine Zahlungsadresse für diese Währung verfügbar. Bitte kontaktieren Sie den Support.', 'error', 'topUpMessage');
+                return;
+            }
+
+            // Select random address
+            const randomAddress = availableAddresses[Math.floor(Math.random() * availableAddresses.length)];
+
+            showMessage('Generiere Zahlungsadresse...', 'success', 'topUpMessage');
+            
+            setTimeout(() => {
+                const currencySymbols = {
+                    'BTC': '₿',
+                    'ETH': 'Ξ',
+                    'USDT': '₮',
+                    'USDC': '$'
+                };
+                
+                document.getElementById('topUpMessage').innerHTML = `
+                    <div class="crypto-address-container">
+                        <div style="text-align: center; margin-bottom: 1rem;">
+                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">${currencySymbols[currency]}</div>
+                            <div style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary);">
+                                Senden Sie genau <span style="color: var(--accent-primary);">€${amount.toFixed(2)}</span>
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                                in ${currency} an folgende Adresse:
+                            </div>
+                        </div>
+                        
+                        ${randomAddress.label ? `<div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">📌 ${randomAddress.label}</div>` : ''}
+                        
+                        <div class="crypto-address">${randomAddress.address}</div>
+                        
+                        <button class="copy-btn" onclick="copyToClipboard('${randomAddress.address}')" style="width: 100%;">
+                            📋 Adresse kopieren
+                        </button>
+                        
+                        <div style="background: rgba(255, 152, 0, 0.1); border: 1px solid var(--warning); color: var(--warning); padding: 0.8rem; border-radius: 8px; margin-top: 1rem; font-size: 0.85rem;">
+                            <strong>⚠️ Wichtig:</strong> Senden Sie nur ${currency} an diese Adresse. Andere Kryptowährungen gehen verloren!
+                        </div>
+                        
+                        <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--accent-primary); color: var(--accent-primary); padding: 0.8rem; border-radius: 8px; margin-top: 0.8rem; font-size: 0.85rem;">
+                            <strong>ℹ️ Wichtig:</strong> Ihr Guthaben wird nach Zahlungseingang gutgeschrieben. Dies kann je nach Blockchain 10-60 Minuten dauern.
+                        </div>
+                    </div>
+                `;
+                
+                // Change button to confirm payment
+                const formActions = document.querySelector('#topUpModal .form-actions');
+                formActions.innerHTML = `
+                    <button class="btn btn-secondary" onclick="closeModal('topUpModal')">Abbrechen</button>
+                    <button class="btn btn-primary" onclick="confirmTopUp(${amount})">Zahlung abgeschlossen</button>
+                `;
+            }, 1500);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showMessage('Adresse in Zwischenablage kopiert! 📋', 'success');
+            }).catch(() => {
+                showMessage('Kopieren fehlgeschlagen', 'error');
+            });
+        }
+
+        function generateCryptoAddress(currency) {
+            const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let address = '';
+            const length = currency === 'BTC' ? 34 : 42;
+            
+            for (let i = 0; i < length; i++) {
+                address += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            if (currency === 'BTC') return '1' + address;
+            if (currency === 'ETH' || currency === 'USDT' || currency === 'USDC') return '0x' + address.substring(0, 40);
+            return address;
+        }
+
+        async function confirmTopUp(amount) {
+            // Add amount to user balance
+            currentUser.balance += amount;
+            
+            // Update users array
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].balance = currentUser.balance;
+            }
+            
+            await saveData();
+            await saveCurrentUser();
+            updateAuthState();
+            
+            closeModal('topUpModal');
+            showMessage(`Guthaben erfolgreich aufgeladen! +€${amount.toFixed(2)} 💰`, 'success');
+        }
+
+        // Auth Functions
+        function openAuth() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            
+            if (authMode === 'register') {
+                document.getElementById('authTitle').textContent = 'Registrieren';
+                document.getElementById('authSubmitBtn').textContent = 'Registrieren';
+                document.getElementById('authToggleText').textContent = 'Bereits ein Konto? Anmelden';
+                document.getElementById('nameGroup').style.display = 'block';
+            } else {
+                document.getElementById('authTitle').textContent = 'Anmelden';
+                document.getElementById('authSubmitBtn').textContent = 'Anmelden';
+                document.getElementById('authToggleText').textContent = 'Noch kein Konto? Registrieren';
+                document.getElementById('nameGroup').style.display = 'none';
+            }
+        }
+
+        async function handleAuth() {
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value;
+
+            if (authMode === 'register') {
+                // Check if user exists
+                if (users.find(u => u.email === email)) {
+                    showMessage('E-Mail bereits registriert', 'error', 'authMessage');
+                    return;
+                }
+
+                // Create new user
+                const newUser = {
+                    id: Date.now(),
+                    email: email,
+                    password: password,
+                    name: name,
+                    balance: 0,
+                    profile: {
+                        firstName: '',
+                        lastName: '',
+                        street: '',
+                        houseNumber: '',
+                        zipCode: '',
+                        city: '',
+                        country: 'DE',
+                        phone: ''
+                    },
+                    isAdmin: false // Regular users are not admin
+                };
+
+                users.push(newUser);
+                await saveData();
+                
+                currentUser = newUser;
+                await saveCurrentUser();
+                
+                updateAuthState();
+                closeModal('authModal');
+                showMessage('Registrierung erfolgreich! 🎉', 'success');
+            } else {
+                // Login
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    await saveCurrentUser();
+                    
+                    // Load user's cart
+                    const cartData = await window.storage.get(`cart-${user.id}`);
+                    cart = cartData ? JSON.parse(cartData.value) : [];
+                    
+                    updateAuthState();
+                    closeModal('authModal');
+                    showMessage('Anmeldung erfolgreich! 👋', 'success');
+                } else {
+                    showMessage('Ungültige E-Mail oder Passwort', 'error', 'authMessage');
+                }
+            }
+        }
+
+        function updateAuthState() {
+            if (currentUser) {
+                document.getElementById('authBtn').textContent = currentUser.name || currentUser.email;
+                document.getElementById('authBtn').onclick = () => showSection('profile');
+                document.getElementById('profileLink').style.display = 'block';
+                
+                // Initialize balance if not exists
+                if (currentUser.balance === undefined) {
+                    currentUser.balance = 0;
+                    saveCurrentUser();
+                }
+                
+                // Show balance and top-up button
+                document.getElementById('balanceDisplay').style.display = 'flex';
+                document.getElementById('topUpBtn').style.display = 'inline-flex';
+                document.getElementById('userBalance').textContent = `€${currentUser.balance.toFixed(2)}`;
+                
+                if (currentUser.isAdmin) {
+                    document.getElementById('adminLink').style.display = 'block';
+                }
+
+                updateProfile();
+            } else {
+                document.getElementById('authBtn').textContent = 'Anmelden';
+                document.getElementById('authBtn').onclick = openAuth;
+                document.getElementById('profileLink').style.display = 'none';
+                document.getElementById('adminLink').style.display = 'none';
+                document.getElementById('balanceDisplay').style.display = 'none';
+                document.getElementById('topUpBtn').style.display = 'none';
+            }
+
+            updateCartUI();
+        }
+
+        async function logout() {
+            currentUser = null;
+            cart = [];
+            await saveCurrentUser();
+            await saveCart();
+            updateAuthState();
+            showSection('shop');
+            showMessage('Erfolgreich abgemeldet', 'success');
+        }
+
+        // Profile Functions
+        function updateProfile() {
+            if (!currentUser) return;
+
+            // Initialize profile object if it doesn't exist (for old users)
+            if (!currentUser.profile) {
+                currentUser.profile = {
+                    firstName: '',
+                    lastName: '',
+                    street: '',
+                    houseNumber: '',
+                    zipCode: '',
+                    city: '',
+                    country: 'DE',
+                    phone: ''
+                };
+            }
+
+            // Set default country to Germany if not set
+            if (!currentUser.profile.country) {
+                currentUser.profile.country = 'DE';
+            }
+
+            // Update header
+            const displayName = currentUser.profile.firstName && currentUser.profile.lastName 
+                ? `${currentUser.profile.firstName} ${currentUser.profile.lastName}`
+                : currentUser.name || 'Benutzer';
+            
+            document.getElementById('profileName').textContent = displayName;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profileAvatar').textContent = currentUser.profile.firstName 
+                ? currentUser.profile.firstName[0].toUpperCase() 
+                : (currentUser.name || 'U')[0].toUpperCase();
+
+            // Load profile settings into form
+            document.getElementById('profileFirstName').value = currentUser.profile.firstName || '';
+            document.getElementById('profileLastName').value = currentUser.profile.lastName || '';
+            document.getElementById('profileStreet').value = currentUser.profile.street || '';
+            document.getElementById('profileHouseNumber').value = currentUser.profile.houseNumber || '';
+            document.getElementById('profileZipCode').value = currentUser.profile.zipCode || '';
+            document.getElementById('profileCity').value = currentUser.profile.city || '';
+            document.getElementById('profileCountry').value = currentUser.profile.country || '';
+            document.getElementById('profileEmailInput').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.profile.phone || '';
+            document.getElementById('profileBalanceInput').value = `€${(currentUser.balance || 0).toFixed(2)}`;
+
+            // Show order history
+            const userOrders = orders.filter(o => o.userId === currentUser.id);
+            const orderHistory = document.getElementById('orderHistory');
+
+            if (userOrders.length === 0) {
+                orderHistory.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📦</div>
+                        <p>Noch keine Bestellungen</p>
+                    </div>
+                `;
+            } else {
+                orderHistory.innerHTML = userOrders.map(order => `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <span class="order-id">Bestellung #${order.id}</span>
+                            <span class="order-status">${order.status}</span>
+                        </div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                            ${new Date(order.date).toLocaleDateString('de-DE')} • ${order.items.length} Artikel • €${order.total.toFixed(2)}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function saveProfileSettings() {
+            if (!currentUser) return;
+
+            // Update profile data
+            currentUser.profile = {
+                firstName: document.getElementById('profileFirstName').value.trim(),
+                lastName: document.getElementById('profileLastName').value.trim(),
+                street: document.getElementById('profileStreet').value.trim(),
+                houseNumber: document.getElementById('profileHouseNumber').value.trim(),
+                zipCode: document.getElementById('profileZipCode').value.trim(),
+                city: document.getElementById('profileCity').value.trim(),
+                country: document.getElementById('profileCountry').value,
+                phone: document.getElementById('profilePhone').value.trim()
+            };
+
+            // Update email if changed
+            const newEmail = document.getElementById('profileEmailInput').value.trim();
+            if (newEmail !== currentUser.email) {
+                // Check if email already exists
+                if (users.find(u => u.email === newEmail && u.id !== currentUser.id)) {
+                    showMessage('E-Mail wird bereits verwendet', 'error');
+                    return;
+                }
+                currentUser.email = newEmail;
+            }
+
+            // Update in users array
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+            }
+
+            await saveData();
+            await saveCurrentUser();
+            updateProfile();
+            
+            showMessage('Einstellungen erfolgreich gespeichert! ✓', 'success');
+        }
+
+        async function changePassword() {
+            if (!currentUser) return;
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validate current password
+            if (currentPassword !== currentUser.password) {
+                showMessage('Aktuelles Passwort ist falsch', 'error');
+                return;
+            }
+
+            // Validate new password
+            if (newPassword.length < 6) {
+                showMessage('Neues Passwort muss mindestens 6 Zeichen lang sein', 'error');
+                return;
+            }
+
+            // Check if passwords match
+            if (newPassword !== confirmPassword) {
+                showMessage('Passwörter stimmen nicht überein', 'error');
+                return;
+            }
+
+            // Update password
+            currentUser.password = newPassword;
+
+            // Update in users array
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].password = newPassword;
+            }
+
+            await saveData();
+            await saveCurrentUser();
+
+            // Clear password form
+            document.getElementById('passwordChangeForm').reset();
+
+            showMessage('Passwort erfolgreich geändert! 🔒', 'success');
+        }
+
+        // Admin Functions
+        function updateAdminStats() {
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalOrders').textContent = orders.length;
+            
+            const revenue = orders.reduce((sum, order) => sum + order.total, 0);
+            document.getElementById('totalRevenue').textContent = `€${revenue.toFixed(2)}`;
+
+            renderAdminProducts();
+            renderAdminCryptoAddresses();
+        }
+
+        // Crypto Address Management
+        function renderAdminCryptoAddresses() {
+            const list = document.getElementById('adminCryptoList');
+            
+            if (cryptoAddresses.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">₿</div>
+                        <p>Noch keine Krypto-Adressen hinzugefügt</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const groupedByCurrency = cryptoAddresses.reduce((acc, addr) => {
+                if (!acc[addr.currency]) acc[addr.currency] = [];
+                acc[addr.currency].push(addr);
+                return acc;
+            }, {});
+
+            list.innerHTML = Object.entries(groupedByCurrency).map(([currency, addresses]) => `
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        ${currency} (${addresses.length} ${addresses.length === 1 ? 'Adresse' : 'Adressen'})
+                    </h4>
+                    ${addresses.map(addr => `
+                        <div class="product-list-item">
+                            <div class="product-list-info" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; width: 100%;">
+                                    <div style="font-size: 1.5rem;">${getCurrencyIcon(addr.currency)}</div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: var(--text-primary);">
+                                            ${addr.label || 'Wallet ' + addr.id}
+                                        </div>
+                                        <div style="color: var(--text-secondary); font-size: 0.85rem; font-family: monospace; word-break: break-all; margin-top: 0.3rem;">
+                                            ${addr.address}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-list-actions">
+                                <button class="btn-icon" onclick="editCryptoAddress(${addr.id})" title="Bearbeiten">✏️</button>
+                                <button class="btn-icon delete" onclick="deleteCryptoAddress(${addr.id})" title="Löschen">🗑️</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function getCurrencyIcon(currency) {
+            const icons = {
+                'BTC': '₿',
+                'ETH': 'Ξ',
+                'USDT': '₮',
+                'USDC': '$'
+            };
+            return icons[currency] || '💰';
+        }
+
+        function openCryptoAddressModal(addressId = null) {
+            editingCryptoId = addressId;
+            
+            if (addressId) {
+                const address = cryptoAddresses.find(a => a.id === addressId);
+                document.getElementById('cryptoAddressModalTitle').textContent = 'Krypto-Adresse bearbeiten';
+                document.getElementById('cryptoAddressCurrency').value = address.currency;
+                document.getElementById('cryptoAddressValue').value = address.address;
+                document.getElementById('cryptoAddressLabel').value = address.label || '';
+            } else {
+                document.getElementById('cryptoAddressModalTitle').textContent = 'Krypto-Adresse hinzufügen';
+                document.getElementById('cryptoAddressForm').reset();
+            }
+
+            document.getElementById('cryptoAddressModal').classList.add('active');
+        }
+
+        function editCryptoAddress(addressId) {
+            openCryptoAddressModal(addressId);
+        }
+
+        async function deleteCryptoAddress(addressId) {
+            if (!confirm('Krypto-Adresse wirklich löschen?')) return;
+
+            cryptoAddresses = cryptoAddresses.filter(a => a.id !== addressId);
+            await saveData();
+            renderAdminCryptoAddresses();
+            showMessage('Krypto-Adresse gelöscht', 'success');
+        }
+
+        async function saveCryptoAddress() {
+            const currency = document.getElementById('cryptoAddressCurrency').value;
+            const address = document.getElementById('cryptoAddressValue').value.trim();
+            const label = document.getElementById('cryptoAddressLabel').value.trim();
+
+            if (!address) {
+                showMessage('Bitte geben Sie eine Wallet-Adresse ein', 'error');
+                return;
+            }
+
+            // Basic validation
+            if (currency === 'BTC' && !address.match(/^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/)) {
+                showMessage('Ungültige Bitcoin-Adresse', 'error');
+                return;
+            }
+            if ((currency === 'ETH' || currency === 'USDT' || currency === 'USDC') && !address.match(/^0x[a-fA-F0-9]{40}$/)) {
+                showMessage('Ungültige Ethereum/Token-Adresse (muss mit 0x beginnen)', 'error');
+                return;
+            }
+
+            if (editingCryptoId) {
+                // Edit existing address
+                const addr = cryptoAddresses.find(a => a.id === editingCryptoId);
+                addr.currency = currency;
+                addr.address = address;
+                addr.label = label;
+            } else {
+                // Add new address
+                cryptoAddresses.push({
+                    id: Date.now(),
+                    currency,
+                    address,
+                    label
+                });
+            }
+
+            await saveData();
+            renderAdminCryptoAddresses();
+            closeModal('cryptoAddressModal');
+            showMessage('Krypto-Adresse gespeichert', 'success');
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = products.map(product => `
+                <div class="product-list-item">
+                    <div class="product-list-info">
+                        <div style="font-size: 2rem;">${product.icon}</div>
+                        <div>
+                            <div style="font-weight: 600;">${product.name}</div>
+                            <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                                ${product.category} • ab €${product.basePrice || product.price || 100}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-list-actions">
+                        <button class="btn-icon" onclick="editProduct(${product.id})" title="Bearbeiten">✏️</button>
+                        <button class="btn-icon delete" onclick="deleteProduct(${product.id})" title="Löschen">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductModal(productId = null) {
+            editingProductId = productId;
+            
+            if (productId) {
+                const product = products.find(p => p.id === productId);
+                document.getElementById('productModalTitle').textContent = 'Produkt bearbeiten';
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('productPrice').value = product.basePrice || product.price || 100;
+                document.getElementById('productIcon').value = product.icon;
+                document.getElementById('productBadge').value = product.badge || '';
+            } else {
+                document.getElementById('productModalTitle').textContent = 'Neues Produkt';
+                document.getElementById('productForm').reset();
+            }
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function editProduct(productId) {
+            openProductModal(productId);
+        }
+
+        async function deleteProduct(productId) {
+            if (!confirm('Produkt wirklich löschen?')) return;
+
+            products = products.filter(p => p.id !== productId);
+            await saveData();
+            renderProducts();
+            renderAdminProducts();
+            showMessage('Produkt gelöscht', 'success');
+        }
+
+        async function saveProduct() {
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const description = document.getElementById('productDescription').value;
+            const basePrice = parseFloat(document.getElementById('productPrice').value);
+            const icon = document.getElementById('productIcon').value;
+            const badge = document.getElementById('productBadge').value;
+
+            if (editingProductId) {
+                // Edit existing product
+                const product = products.find(p => p.id === editingProductId);
+                product.name = name;
+                product.category = category;
+                product.description = description;
+                product.basePrice = basePrice;
+                product.variants = [100, 250, 500, 1000, 5000];
+                product.icon = icon;
+                product.badge = badge;
+                // Remove old price field if exists
+                delete product.price;
+            } else {
+                // Add new product
+                products.push({
+                    id: Date.now(),
+                    name,
+                    category,
+                    description,
+                    basePrice,
+                    variants: [100, 250, 500, 1000, 5000],
+                    icon,
+                    badge
+                });
+            }
+
+            await saveData();
+            renderProducts();
+            renderAdminProducts();
+            closeModal('productModal');
+            showMessage('Produkt gespeichert', 'success');
+        }
+
+        // Section Management
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('shopSection').style.display = 'none';
+            document.getElementById('profileSection').style.display = 'none';
+            document.getElementById('adminSection').classList.remove('active');
+            document.getElementById('faqSection').classList.remove('active');
+            document.getElementById('impressumSection').classList.remove('active');
+            document.getElementById('agbSection').classList.remove('active');
+            document.getElementById('datenschutzSection').classList.remove('active');
+
+            // Show selected section
+            if (section === 'shop') {
+                document.getElementById('shopSection').style.display = 'block';
+            } else if (section === 'profile') {
+                if (!currentUser) {
+                    openAuth();
+                    return;
+                }
+                document.getElementById('profileSection').style.display = 'block';
+                updateProfile();
+            } else if (section === 'admin') {
+                if (!currentUser || !currentUser.isAdmin) {
+                    showMessage('Keine Berechtigung', 'error');
+                    return;
+                }
+                document.getElementById('adminSection').classList.add('active');
+                updateAdminStats();
+            } else if (section === 'faq') {
+                document.getElementById('faqSection').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (section === 'impressum') {
+                document.getElementById('impressumSection').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (section === 'agb') {
+                document.getElementById('agbSection').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (section === 'datenschutz') {
+                document.getElementById('datenschutzSection').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // FAQ Toggle Function
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+
+        // Modal Management
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            
+            // Clear forms
+            if (modalId === 'authModal') {
+                document.getElementById('authForm').reset();
+                document.getElementById('authMessage').innerHTML = '';
+            } else if (modalId === 'productModal') {
+                document.getElementById('productForm').reset();
+                editingProductId = null;
+            } else if (modalId === 'topUpModal') {
+                document.getElementById('topUpForm').reset();
+                document.getElementById('topUpMessage').innerHTML = '';
+                document.getElementById('selectedAmount').value = '';
+                document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+                // Reset form actions
+                const formActions = document.querySelector('#topUpModal .form-actions');
+                formActions.innerHTML = `
+                    <button class="btn btn-secondary" onclick="closeModal('topUpModal')">Abbrechen</button>
+                    <button class="btn btn-primary" type="button" onclick="processTopUp()">Fortfahren</button>
+                `;
+            } else if (modalId === 'cryptoAddressModal') {
+                document.getElementById('cryptoAddressForm').reset();
+                editingCryptoId = null;
+            } else if (modalId === 'productVariantModal') {
+                document.getElementById('selectedVariantProductId').value = '';
+                document.getElementById('selectedVariantPrice').value = '';
+                document.querySelectorAll('#variantButtons .amount-btn').forEach(btn => btn.classList.remove('selected'));
+            }
+        }
+
+        // Message System
+        function showMessage(text, type = 'success', containerId = null) {
+            const message = document.createElement('div');
+            message.className = 'success-message';
+            message.style.background = type === 'error' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)';
+            message.style.borderColor = type === 'error' ? 'var(--error)' : 'var(--success)';
+            message.style.color = type === 'error' ? 'var(--error)' : 'var(--success)';
+            message.innerHTML = `
+                <span>${type === 'success' ? '✓' : '✕'}</span>
+                <span>${text}</span>
+            `;
+
+            if (containerId) {
+                document.getElementById(containerId).innerHTML = '';
+                document.getElementById(containerId).appendChild(message);
+            } else {
+                const container = document.querySelector('.container');
+                container.insertBefore(message, container.firstChild);
+                setTimeout(() => message.remove(), 3000);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

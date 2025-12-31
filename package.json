@@ -1,0 +1,19 @@
+{
+  "name": "techstyle-shop",
+  "version": "1.0.0",
+  "description": "Premium E-Commerce Shop mit Krypto-Zahlung",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "ecommerce",
+    "shop",
+    "crypto",
+    "payment"
+  ],
+  "author": "",
+  "license": "MIT"
+}
